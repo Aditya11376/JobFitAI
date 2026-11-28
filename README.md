@@ -12,7 +12,8 @@ It extracts structured candidate profiles from resumes (PDF/DOCX) and analyzes j
 - **Strict Structured Information Extraction**: Leverages Pydantic models to parse resumes into clean, validated JSON containing:
   - Technical skills (languages, frameworks, tools, platforms, soft skills)
   - Detailed projects with tech stacks and key features
-  - Work experience and company history
+  - Itemized work experience history (company, role, duration in months, responsibilities, technologies used)
+  - Aggregate total experience calculation
   - Academic credentials and contact/social profiles
 - **Job Description (JD) Parsing**: Automatically separates mandatory requirements from optional/preferred qualifications, experience thresholds, and key tools.
 - **Semantic Multi-Criteria Matching**: Evaluates candidates beyond exact keyword matching by understanding synonyms and related technologies across 5 distinct dimensions:

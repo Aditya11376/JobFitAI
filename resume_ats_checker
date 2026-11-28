@@ -36,10 +36,13 @@ class Project(BaseModel):
     key_points : list[str] = Field(default_factory=list)
     technologies_used : list[str] = Field(default_factory=list)
 
-class Experience(BaseModel):
-    total_years : float = 0
-    previous_roles : list[str] = Field(default_factory=list)
-    companies: list[str] = Field(default_factory=list)
+class WorkExperience(BaseModel):
+    company: str | None = None
+    role: str | None = None
+    duration_months: int | None = None
+    is_current: bool = False
+    responsibilities: list[str] = Field(default_factory=list)
+    technologies_used: list[str] = Field(default_factory=list)
 
 class Social(BaseModel):
     github : str | None=None
@@ -58,7 +61,8 @@ class Candidate(BaseModel):
     contact : str | None=None
     social : Social = Field(default_factory=Social)
     skills : Skills = Field(default_factory=Skills)
-    experience: Experience = Field(default_factory=Experience)
+    total_experience_years: float = 0
+    experience: list[WorkExperience] = Field(default_factory=list)
     projects : list[Project] = Field(default_factory=list)
     academics : list[Academics] = Field(default_factory=list)
 
@@ -113,14 +117,15 @@ Rules:
 2. Extract every skill explicitly mentioned.
 3. Extract every project separately.
 4. Extract all technologies used in each project.
-5. Extract every work experience and associated company.
-6. Extract all academic qualifications.
-7. Extract all available social media links.
-8. Do not summarize or unnecessarily omit information.
-9. Never invent or assume information.
-10. Use null for missing optional fields.
-11. Use empty lists for missing list fields.
-12. Return valid JSON {response_format} only.
+5. Extract every work experience as a separate entry with company, role, duration in months, responsibilities, and technologies used.
+6. Calculate or estimate total_experience_years accurately from the work experiences.
+7. Extract all academic qualifications.
+8. Extract all available social media links.
+9. Do not summarize or unnecessarily omit information.
+10. Never invent or assume information.
+11. Use null for missing optional fields.
+12. Use empty lists for missing list fields.
+13. Return valid JSON {response_format} only.
 """
 
 message_system_candidate ={
