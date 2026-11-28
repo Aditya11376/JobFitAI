@@ -3,37 +3,39 @@
     "job_location": null,
     "employment_type": null,
     "required_skills": [
-        "Strong knowledge of Python programming.",
-        "Understanding of Object-Oriented Programming (OOP).",
-        "Good understanding of Data Structures and Algorithms.",
-        "Knowledge of REST APIs and backend development.",
-        "Experience with SQL and relational databases.",
-        "Understanding of Git and version control."
+        "Python programming",
+        "Object-Oriented Programming (OOP)",
+        "Data Structures and Algorithms",
+        "REST APIs and backend development",
+        "SQL and relational databases",
+        "Git and version control"
     ],
     "preferred_skills": [
-        "Familiarity with Django or Flask.",
-        "Knowledge of FastAPI.",
-        "Basic understanding of Docker and containerization.",
-        "Familiarity with AWS or other cloud platforms.",
-        "Knowledge of Redis and caching mechanisms."
+        "Django or Flask",
+        "FastAPI",
+        "Docker and containerization",
+        "AWS or other cloud platforms",
+        "Redis and caching mechanisms"
     ],
     "minimum_experience": 0.0,
     "required_qualifications": [
-        "Bachelor's degree in Computer Science, Information Technology, or a related field."
+        "Bachelor's degree in Computer Science, Information Technology, or a related field"
     ],
     "preferred_qualifications": [],
     "responsibilities": [
-        "Develop and maintain backend applications using Python.",
-        "Design and integrate RESTful APIs.",
-        "Work with relational databases such as MySQL or PostgreSQL.",
-        "Write clean, reusable, and maintainable code.",
-        "Debug and troubleshoot application issues.",
-        "Collaborate with frontend developers and other team members.",
-        "Participate in code reviews and development discussions."
+        "Develop and maintain backend applications using Python",
+        "Design and integrate RESTful APIs",
+        "Work with relational databases such as MySQL or PostgreSQL",
+        "Write clean, reusable, and maintainable code",
+        "Debug and troubleshoot application issues",
+        "Collaborate with frontend developers and other team members",
+        "Participate in code reviews and development discussions"
     ],
     "tools_and_technologies": [
         "Python",
+        "REST APIs",
         "SQL",
+        "relational databases",
         "Git",
         "Django",
         "Flask",
@@ -42,8 +44,7 @@
         "AWS",
         "Redis",
         "MySQL",
-        "PostgreSQL",
-        "REST APIs"
+        "PostgreSQL"
     ],
     "certifications": []
 }
