@@ -1,0 +1,49 @@
+{
+    "job_title": "Python Backend Developer (Entry-Level)",
+    "job_location": null,
+    "employment_type": null,
+    "required_skills": [
+        "Strong knowledge of Python programming.",
+        "Understanding of Object-Oriented Programming (OOP).",
+        "Good understanding of Data Structures and Algorithms.",
+        "Knowledge of REST APIs and backend development.",
+        "Experience with SQL and relational databases.",
+        "Understanding of Git and version control."
+    ],
+    "preferred_skills": [
+        "Familiarity with Django or Flask.",
+        "Knowledge of FastAPI.",
+        "Basic understanding of Docker and containerization.",
+        "Familiarity with AWS or other cloud platforms.",
+        "Knowledge of Redis and caching mechanisms."
+    ],
+    "minimum_experience": 0.0,
+    "required_qualifications": [
+        "Bachelor's degree in Computer Science, Information Technology, or a related field."
+    ],
+    "preferred_qualifications": [],
+    "responsibilities": [
+        "Develop and maintain backend applications using Python.",
+        "Design and integrate RESTful APIs.",
+        "Work with relational databases such as MySQL or PostgreSQL.",
+        "Write clean, reusable, and maintainable code.",
+        "Debug and troubleshoot application issues.",
+        "Collaborate with frontend developers and other team members.",
+        "Participate in code reviews and development discussions."
+    ],
+    "tools_and_technologies": [
+        "Python",
+        "SQL",
+        "Git",
+        "Django",
+        "Flask",
+        "FastAPI",
+        "Docker",
+        "AWS",
+        "Redis",
+        "MySQL",
+        "PostgreSQL",
+        "REST APIs"
+    ],
+    "certifications": []
+}

@@ -1,0 +1,134 @@
+{
+    "name": "Aditya Gupta",
+    "email": "iamaditya1.gupta@gmail.com",
+    "contact": "+91-7052893777",
+    "social": {
+        "github": "github.com/Aditya11376",
+        "linkedin": "linkedin.com/in/adityagupta",
+        "twitter": null,
+        "portfolio": null
+    },
+    "skills": {
+        "programming_languages": [
+            "Java",
+            "Python",
+            "C",
+            "SQL"
+        ],
+        "core_concepts": [
+            "Data Structures & Algorithms",
+            "Object Oriented Programming",
+            "System Design",
+            "Agile/Scrum",
+            "Operating Systems",
+            "DBMS"
+        ],
+        "tools": [
+            "Spring Boot",
+            "Spring Security",
+            "Spring AOP",
+            "Hibernate/JPA",
+            "REST APIs",
+            "JUnit 5",
+            "JWT",
+            "React.js",
+            "Tailwind CSS",
+            "Angular",
+            "HTML5",
+            "CSS3",
+            "PostgreSQL",
+            "MySQL",
+            "Redis",
+            "AWS",
+            "Docker",
+            "Docker Compose",
+            "Git",
+            "GitHub Actions",
+            "CI/CD",
+            "Maven",
+            "Postman"
+        ],
+        "platforms": [
+            "AWS"
+        ],
+        "soft_skills": []
+    },
+    "experience": {
+        "total_years": 0.25,
+        "previous_roles": [
+            "Data Structures & Algorithms Mentor"
+        ],
+        "companies": [
+            "Ajay Kumar Garg Engineering College"
+        ]
+    },
+    "projects": [
+        {
+            "name": "COSMOS: Real-Time EEG Based Stroke & Cognitive Stress Assessment System IoT Health Monitoring Ecosystem",
+            "duration_months": null,
+            "description": null,
+            "features": [
+                "IoT & Signal Pipeline: Developed an edge processing pipeline utilizing Fast Fourier Transform (FFT) to filter Alpha and Delta frequency bands from F3/F4 electrode streams.",
+                "Clinical Analytics: Derived key diagnostic metrics, including Brain Symmetry Index (BSI) for emergency stroke triage and Alpha-Delta Ratio (ADR) for cognitive stress evaluation.",
+                "Live Clinical Dashboard: Engineered a responsive web interface for doctors to monitor live telemetry, backed by Spring AOP for execution tracking and structured diagnostic logging."
+            ],
+            "key_points": [],
+            "technologies_used": [
+                "Java",
+                "Spring Boot",
+                "Spring AOP",
+                "FFT"
+            ]
+        },
+        {
+            "name": "VoltFind: Real-Time EV Charging Station & Proximity Lookup PWA",
+            "duration_months": null,
+            "description": null,
+            "features": [
+                "Microservices & API Gateway: Architected a scalable multi-service backend using Spring Cloud Gateway, routing traffic across modular microservices with reactive CORS and secure header forwarding.",
+                "Redis Caching & Rate Limiting: Integrated Redis to handle API Gateway traffic rate-limiting and accelerate EV charging station data retrieval via service-level caching, minimizing database load.",
+                "PWA & Live Discovery: Built a Progressive Web App (PWA) in React, integrating browser Geolocation APIs with PostgreSQL to deliver real-time EV charging station proximity mapping.",
+                "Secure Backend & Interactive Features: Implemented robust JWT-based authentication via Spring Security, alongside an interactive help chatbot and structured contact inquiry processing."
+            ],
+            "key_points": [],
+            "technologies_used": [
+                "React.js",
+                "Vite",
+                "PWA",
+                "Spring Cloud Gateway",
+                "Redis",
+                "Spring Boot",
+                "Spring Security",
+                "JWT",
+                "PostgreSQL",
+                "Tailwind CSS"
+            ]
+        },
+        {
+            "name": "CPU Scheduling Algorithm Suite",
+            "duration_months": null,
+            "description": null,
+            "features": [
+                "Simulation Engine: Engineered a decoupled, extensible simulation engine modeling FCFS, Shortest Job First (SJF), Priority, and Shortest Remaining Time First (SRTF) algorithms.",
+                "Performance Analytics: Applied the Strategy and Factory design patterns to isolate core scheduling logic from performance metric computations, automated through JUnit testing."
+            ],
+            "key_points": [],
+            "technologies_used": [
+                "Java",
+                "System Design Patterns"
+            ]
+        }
+    ],
+    "academics": [
+        {
+            "college_name": "Ajay Kumar Garg Engineering College",
+            "course": "Bachelor of Technology - Information Technology",
+            "course_duration": "2023 - Present"
+        },
+        {
+            "college_name": "SR Public Sr. Sec. School Kota, Rajasthan",
+            "course": "Intermediate (Class XII)",
+            "course_duration": "2020 - 2022"
+        }
+    ]
+}

@@ -1,0 +1,247 @@
+#---------------------------------------------------------------------------------------------------------------------------
+#Imports
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+from groq import Groq
+from pydantic import BaseModel,EmailStr,Field
+from pypdf import PdfReader
+from docx import Document
+
+#---------------------------------------------------------------------------------------------------------------------------
+#Configuration
+load_dotenv()
+my_api_key = os.getenv("GROQ_API_KEY")
+
+if not my_api_key:
+    raise ValueError("API key is missing!");
+
+client = Groq(api_key=my_api_key)
+model = "openai/gpt-oss-20b"
+
+#---------------------------------------------------------------------------------------------------------------------------
+#Candidate Information Extraction
+class Skills(BaseModel):
+    programming_languages : list[str] = Field(default_factory=list)
+    core_concepts : list[str] = Field(default_factory=list)
+    tools : list[str] = Field(default_factory=list)
+    platforms : list[str] = Field(default_factory=list)
+    soft_skills : list[str] = Field(default_factory=list)
+
+class Project(BaseModel):
+    name : str | None=None
+    duration_months : int | None = None
+    description : str | None = None
+    features : list[str] = Field(default_factory=list)
+    key_points : list[str] = Field(default_factory=list)
+    technologies_used : list[str] = Field(default_factory=list)
+
+class Experience(BaseModel):
+    total_years : float = 0
+    previous_roles : list[str] = Field(default_factory=list)
+    companies: list[str] = Field(default_factory=list)
+
+class Social(BaseModel):
+    github : str | None=None
+    linkedin : str | None=None
+    twitter : str | None=None
+    portfolio : str | None=None
+
+class Academics(BaseModel):
+    college_name : str | None=None
+    course : str | None=None
+    course_duration : str | None=None
+    
+class Candidate(BaseModel):
+    name : str
+    email : EmailStr
+    contact : str | None=None
+    social : Social = Field(default_factory=Social)
+    skills : Skills = Field(default_factory=Skills)
+    experience: Experience = Field(default_factory=Experience)
+    projects : list[Project] = Field(default_factory=list)
+    academics : list[Academics] = Field(default_factory=list)
+
+#Resume I/O:
+def extract_text(file_path:str)->str:
+
+    path = Path(file_path)
+
+    #Check file exists?
+    if not path.exists():
+        raise FileNotFoundError("File doesn't exists.")
+    
+    extracted_text = ""
+
+    #Pdf extraction
+    if path.suffix.lower() == ".pdf":
+        reader = PdfReader(path)
+        for page in reader.pages:
+            extracted_text += page.extract_text() or ""
+            extracted_text += "\n"
+
+    elif path.suffix.lower() == ".docx":
+        reader = Document(path)
+        for para in reader.paragraphs:
+            extracted_text += para.text + "\n"
+        
+    else:
+        raise ValueError("Unsupported file format!")
+
+    return extracted_text
+    
+file_path = input("Enter your resume file path: ").strip()
+file_path = file_path.strip('"').strip("'")
+
+candidate_text = extract_text(file_path)   #candidate info
+
+candidate_schema = Candidate.model_json_schema()
+
+response_format = {
+    "type":"json_object"
+}
+
+role_system_candidate = "system"
+prompt_system_candidate = f"""
+You are an expert resume information extraction system.
+
+Extract ALL available information from the candidate's resume
+according to the following JSON schema: {candidate_schema}
+
+Rules:
+1. Examine the entire resume carefully.
+2. Extract every skill explicitly mentioned.
+3. Extract every project separately.
+4. Extract all technologies used in each project.
+5. Extract every work experience and associated company.
+6. Extract all academic qualifications.
+7. Extract all available social media links.
+8. Do not summarize or unnecessarily omit information.
+9. Never invent or assume information.
+10. Use null for missing optional fields.
+11. Use empty lists for missing list fields.
+12. Return valid JSON {response_format} only.
+"""
+
+message_system_candidate ={
+    "role":role_system_candidate,
+    "content":prompt_system_candidate
+}
+
+role_candidate = "user"
+prompt_candidate = f"""This is candidate resume. Please Extract information from this {candidate_text}"""
+message_candidate = {
+    "role":role_candidate,
+    "content":prompt_candidate
+}
+
+messages_candidate = [message_system_candidate,message_candidate]
+
+response_candidate = client.chat.completions.create(model=model,messages=messages_candidate,response_format=response_format)
+llm_json_reponse_candidate = response_candidate.choices[0].message.content
+
+import json
+
+data_candidate = json.loads(llm_json_reponse_candidate)
+candidate = Candidate.model_validate(data_candidate)
+
+candidate_name = candidate.name.replace(" ","")
+with open(candidate_name+".json","w",encoding="utf-8") as file:
+    file.write(candidate.model_dump_json(indent=4))
+
+#---------------------------------------------------------------------------------------------------------------------------
+#HR requirement extraction
+class HrRequirements(BaseModel):
+    job_title: str 
+
+    job_location: str | None = None
+    employment_type: str | None = None
+
+    required_skills: list[str] = Field(default_factory=list)
+    preferred_skills: list[str] = Field(default_factory=list)
+
+    minimum_experience: float | None = None
+
+    required_qualifications: list[str] = Field(default_factory=list)
+    preferred_qualifications: list[str] = Field(default_factory=list)
+
+    responsibilities: list[str] = Field(default_factory=list)
+
+    tools_and_technologies: list[str] = Field(default_factory=list)
+    certifications: list[str] = Field(default_factory=list)
+    
+
+schema_hr = HrRequirements.model_json_schema()
+
+def read_jd(file_path:str)->str:
+    path = Path(file_path)
+    if not path.is_file():
+        raise FileNotFoundError("Job description file does not exists!")
+    if path.suffix.lower() != ".txt":
+        raise ValueError("Only .txt files are supported.")
+    with open(path,"r",encoding="utf-8") as file:
+        jd = file.read().strip()
+        if not jd:
+            raise ValueError("Job description file is empty!")
+    return jd
+
+job_description = read_jd("JD.txt")
+
+role_system_hr = "system"
+prompt_system_hr = f"""
+You are an expert HR requirement extraction system.
+
+Your task is to carefully analyze the given Job Description
+and extract all relevant hiring requirements in response format {response_format}.
+
+Follow this JSON schema strictly:
+{schema_hr}
+EXTRACTION RULES:
+
+1. Extract the exact job title from the Job Description.
+2. Identify all mandatory skills and put them in required_skills.
+3. Identify all optional or desirable skills and put them in preferred_skills.
+4. Do not mix required skills with preferred skills.
+5. Extract the minimum experience required in years. If freshers are eligible, use 0.
+6. Extract all mandatory educational qualifications and add them to required_qualifications.
+7. Extract all major job responsibilities separately.
+8. Do not miss any technical skills, programming languages, frameworks, tools, databases, or technologies explicitly mentioned in the Job Description.
+9. Do not assume any requirement that is not mentioned
+10. If a field is missing, use an appropriate default:
+    - Missing string: null, if allowed by the schema.
+    - Missing list: empty list.
+    - Missing minimum experience: 0.
+11. Preserve the original meaning of the Job Description.
+12. Avoid duplicate entries in lists.
+13. Return only valid JSON.
+14. Ensure the output follows the provided JSON schema.
+15. Extract job location and employment type if explicitly mentioned.
+16. Extract preferred qualifications separately from mandatory qualifications.
+17. Extract certifications only if explicitly mentioned.
+18. Include all mentioned tools and technologies in tools_and_technologies, even if they are already present in required_skills or preferred_skills.
+19. If an experience range is mentioned (e.g. 0-2 years), extract the lower value as minimum_experience.
+20. Do not confuse preferred experience with minimum experience.
+"""
+
+message_system_hr ={
+    "role":role_system_hr,
+    "content":prompt_system_hr
+}
+
+role_hr = "user"
+prompt_hr = f"""This is job description provided by HR. Extract infromation from this {job_description}"""
+message_hr = {
+    "role":role_hr,
+    "content":prompt_hr
+}
+
+messages_hr=[message_system_hr,message_hr]
+
+response_hr = client.chat.completions.create(model=model,messages=messages_hr,response_format=response_format)
+llm_json_response_hr = response_hr.choices[0].message.content
+
+data_hr = json.loads(llm_json_response_hr)
+hr_requirement = HrRequirements.model_validate(data_hr)
+
+with open("hr_jd.json","w",encoding="utf-8") as file:
+    file.write(hr_requirement.model_dump_json(indent=4))

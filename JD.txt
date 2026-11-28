@@ -1,0 +1,40 @@
+Job Title: Python Backend Developer (Entry-Level)
+
+Experience: 0–1 years
+
+Job Description:
+
+We are looking for a motivated Python Backend Developer to join our engineering team. The ideal candidate should have a strong understanding of programming fundamentals, backend development, and database management.
+
+# Required Skills
+- Strong knowledge of Python programming.
+- Understanding of Object-Oriented Programming (OOP).
+- Good understanding of Data Structures and Algorithms.
+- Knowledge of REST APIs and backend development.
+- Experience with SQL and relational databases.
+- Understanding of Git and version control.
+
+# Preferred Skills
+- Familiarity with Django or Flask.
+- Knowledge of FastAPI.
+- Basic understanding of Docker and containerization.
+- Familiarity with AWS or other cloud platforms.
+- Knowledge of Redis and caching mechanisms.
+
+# Educational Qualifications
+- Bachelor's degree in Computer Science, Information Technology, or a related field.
+- Freshers and candidates with up to 1 year of experience can apply.
+
+# Responsibilities
+- Develop and maintain backend applications using Python.
+- Design and integrate RESTful APIs.
+- Work with relational databases such as MySQL or PostgreSQL.
+- Write clean, reusable, and maintainable code.
+- Debug and troubleshoot application issues.
+- Collaborate with frontend developers and other team members.
+- Participate in code reviews and development discussions.
+
+# Additional Requirements
+- Strong problem-solving and analytical skills.
+- Good communication and teamwork abilities.
+- Willingness to learn new technologies and frameworks.
